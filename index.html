@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffd02b">
 <title>Дерево: кто за кем пришёл</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=2ff2eafd">
+<link rel="stylesheet" href="styles.css?v=c9ed88af">
 </head>
 <body>
 <main>
@@ -57,8 +57,9 @@
       <div id="board"><svg id="cords" aria-hidden="true"></svg><div id="focus"></div><div id="kids" class="grid"></div></div>
     </div>
     <div id="map" hidden>
-      <canvas id="canvas" role="img" aria-label="Всё дерево: каждый кружок это человек"></canvas>
-      <button id="picked" class="sticker" hidden><b></b><span></span></button>
+      <canvas id="canvas" role="img" aria-label="Всё дерево солнцем: в середине начало, каждое кольцо это следующее приглашение"></canvas>
+      <button id="picked" class="sticker"><span><b></b><small></small></span><i>Карточка</i></button>
+      <div id="kin" role="group" aria-label="Люди этой ветки"></div>
       <button class="btn red" id="grow">Показать рост</button>
     </div>
   </section>
@@ -75,8 +76,8 @@
   <button class="btn red" id="simulate"></button>
   <button class="btn plain" id="closeSheet">Назад</button>
 </dialog>
-<script src="data.js?v=2ff2eafd"></script>
-<script src="map.js?v=2ff2eafd"></script>
-<script src="app.js?v=2ff2eafd"></script>
+<script src="data.js?v=c9ed88af"></script>
+<script src="map.js?v=c9ed88af"></script>
+<script src="app.js?v=c9ed88af"></script>
 </body>
 </html>

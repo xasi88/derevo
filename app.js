@@ -52,12 +52,12 @@
     $('meKids').replaceChildren(...n.kids.map(k => card(k, id => { focusId = id; mapView = false; show('tree'); }, k.id === fresh)));
   }
 
-  function setTotal(c) { $('total').textContent = c; $('totalWord').textContent = word(c) + ' в дереве'; }
+  function setTotal(c) { $('total').textContent = c; $('totalWord').textContent = word(c) + ' в\u00a0дереве'; }
   function drawTree() {
     setTotal(behind(tree.root)); $('grow').hidden = people.length < 5;
     $('vCards').setAttribute('aria-pressed', !mapView); $('vMap').setAttribute('aria-pressed', mapView);
     $('cards').hidden = mapView; $('map').hidden = !mapView;
-    if (mapView) { $('picked').hidden = true; map.pick(null); map.show(tree); } else { map.stop(); drawCards(); }
+    if (mapView) drawSun(0); else { map.stop(); drawCards(); }
   }
   function drawCards() {
     const n = get(focusId), chain = []; let q = n;
@@ -85,18 +85,38 @@
     }).join('');
   }
 
-  const map = TreeMap($('canvas'), colorOf);
-  let pickedId = 0;
+  // Всё сразу: солнце. sunId стоит в середине, pickedId показан в строке под солнцем.
+  const map = TreeSun($('canvas'), { colorOf, kidColor, label, isMe: n => n.id === me });
+  let sunId = 0, pickedId = 0;
+  function kidColor(k, i, count) { // у корня цвета как на карточках, глубже у каждого человека свой
+    if (k.depth === 1 || k.id === me) return colorOf(k);
+    return COLORS[i && i === count - 1 && i % COLORS.length === 0 ? 3 : i % COLORS.length];
+  }
+  function drawSun(id, move) {
+    sunId = id; map.show(tree, id, move && !still); tell(get(id));
+    const n = get(id), chips = bySize(n.kids).map((k, i, all) => {
+      const b = document.createElement('button'), t = document.createElement('span'), c = document.createElement('b');
+      b.style.setProperty('--c', kidColor(k, i, all.length));
+      t.textContent = label(k); c.textContent = behind(k); b.append(t, c);
+      b.setAttribute('aria-label', `${label(k)}, в ветке ${behind(k)} ${word(behind(k))}`); b.onclick = () => enter(k); return b;
+    });
+    if (n.depth) { const b = document.createElement('button'); b.className = 'back'; b.textContent = '← Назад'; b.onclick = () => drawSun(n.p, true); chips.unshift(b); }
+    $('kin').replaceChildren(...chips); $('kin').scrollLeft = 0; $('kin').hidden = !chips.length;
+  }
+  function tell(n) {
+    pickedId = n.id; const p = $('picked'), c = behind(n);
+    p.querySelector('b').textContent = label(n);
+    p.querySelector('small').textContent = !c ? 'Пока никого не пригласили' : n.depth ? `${c} ${word(c)} в ветке` : 'Нажмите на любую ветку';
+  }
+  function enter(n) { if (n.kids.length) drawSun(n.id, true); else { map.pick(n.id); tell(n); } }
   $('canvas').onclick = e => {
-    map.stop();
-    const r = $('canvas').getBoundingClientRect(), n = map.hit(e.clientX - r.left, e.clientY - r.top), p = $('picked');
-    p.hidden = !n; map.pick(n ? n.id : null); if (!n) return;
-    pickedId = n.id; p.children[0].textContent = label(n); p.children[1].textContent = `${behind(n)} ${word(behind(n))}. Открыть`;
+    if ($('grow').disabled) { map.stop(); drawSun(0); return; }
+    const r = $('canvas').getBoundingClientRect(), n = map.hit(e.clientX - r.left, e.clientY - r.top);
+    if (!n) { map.pick(null); tell(get(sunId)); } else if (n.id !== sunId) enter(n); else if (n.depth) drawSun(n.p, true);
   };
   $('picked').onclick = () => { focusId = pickedId; mapView = false; drawTree(); };
   $('grow').onclick = () => {
-    $('picked').hidden = true;
-    if (still) { map.pick(null); return; }
+    drawSun(0); if (still) return;
     $('grow').disabled = true;
     map.grow(setTotal, () => { $('grow').disabled = false; setTotal(behind(tree.root)); });
   };
@@ -161,6 +181,6 @@
   };
   start(false);
   let w = innerWidth;
-  addEventListener('resize', () => { if (innerWidth === w || screen !== 'tree') return; w = innerWidth; mapView ? map.show(tree) : cords(); });
-  document.fonts.ready.then(() => screen === 'tree' && !mapView && cords());
+  addEventListener('resize', () => { if (innerWidth === w || screen !== 'tree') return; w = innerWidth; mapView ? drawSun(sunId) : cords(); });
+  document.fonts.ready.then(() => { if (screen === 'tree') mapView ? map.redraw() : cords(); });
 })();

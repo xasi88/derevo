@@ -7,10 +7,11 @@
 <meta name="theme-color" content="#ffd02b">
 <title>Дерево: кто за кем пришёл</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=23f4c26c">
+<link rel="stylesheet" href="styles.css?v=2ff2eafd">
 </head>
 <body>
 <main>
+  <div id="mode"><p id="modeText"></p><button id="modeBtn"></button></div>
   <section id="enter" class="screen narrow">
     <div class="invite sticker">
       <p>Вас приглашает</p>
@@ -21,7 +22,7 @@
       <h1>Впишите имя и займите место в дереве</h1>
       <label for="name">Ваше имя</label>
       <input id="name" name="name" maxlength="18" autocomplete="off" placeholder="Например, Аслан" aria-describedby="nameHint">
-      <p id="nameHint" class="hint">Это образец. Люди в нём выдуманы, ваше имя никуда не отправляется.</p>
+      <p id="nameHint" class="hint"></p>
       <button class="btn red" type="submit">Войти в дерево</button>
       <button class="btn plain" type="button" id="skip">Сначала посмотреть дерево</button>
     </form>
@@ -52,7 +53,7 @@
       </div>
     </div>
     <div id="cards">
-      <nav id="path" aria-label="Путь от организатора"></nav>
+      <nav id="path" aria-label="Путь от корня дерева"></nav>
       <div id="board"><svg id="cords" aria-hidden="true"></svg><div id="focus"></div><div id="kids" class="grid"></div></div>
     </div>
     <div id="map" hidden>
@@ -69,13 +70,13 @@
 </nav>
 
 <dialog id="sheet">
-  <h2>Здесь откроется WhatsApp или Telegram</h2>
-  <p>В рабочей версии у каждого своя ссылка. Кто придёт по вашей, встанет в вашу ветку. Кто придёт по ссылкам ваших людей, тоже растит её.</p>
-  <button class="btn red" id="simulate">Показать, как придут люди</button>
+  <h2 id="sheetTitle"></h2>
+  <p>У каждого будет своя ссылка. Кто придёт по вашей, встанет в вашу ветку. Кто придёт по ссылкам ваших людей, тоже растит её.</p>
+  <button class="btn red" id="simulate"></button>
   <button class="btn plain" id="closeSheet">Назад</button>
 </dialog>
-<script src="data.js?v=23f4c26c"></script>
-<script src="map.js?v=23f4c26c"></script>
-<script src="app.js?v=23f4c26c"></script>
+<script src="data.js?v=2ff2eafd"></script>
+<script src="map.js?v=2ff2eafd"></script>
+<script src="app.js?v=2ff2eafd"></script>
 </body>
 </html>

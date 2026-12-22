@@ -1,10 +1,11 @@
-// Выдуманные люди. Совпадения с настоящими случайны.
-(function () {
+// Выдуманные люди для показа. Совпадения с настоящими случайны.
+import { ROOT } from './tree.js?v=32167771';
+export function demoPeople() {
   const NAMES = 'Ахмед Мадина Сергей Елена Руслан Айгуль Игорь Зарема Павел Ольга Тимур Наталья Ислам Марина Виктор Лейла Андрей Светлана Магомед Ирина Денис Амина Олег Татьяна Рустам Вера Юрий Хава Максим Галина Адам Людмила Артём Залина Николай Анна Беслан Юлия Роман Седа'.split(' ');
   const LET = 'АБВГДЗИКЛМНОПРСТХ';
   let s = 41;
   const rnd = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
-  const people = [{ id: 0, p: null, name: 'Справедливая Россия' }];
+  const people = [{ id: 0, p: null, name: ROOT }];
   // первые шестеро пришли по ссылке корня, дальше ветки растут сами
   for (let i = 1; i < 150; i++) {
     let p = 0;
@@ -20,12 +21,7 @@
     const n = i <= NAMES.length ? NAMES[i - 1] : NAMES[Math.floor(rnd() * NAMES.length)] + ' ' + LET[Math.floor(rnd() * LET.length)] + '.';
     people.push({ id: i, p, name: n });
   }
-  window.PEOPLE = people;
-  window.buildTree = function (list) {
-    const m = new Map(list.map(q => [q.id, { ...q, kids: [], size: 1, depth: 0 }]));
-    let root;
-    for (const n of m.values()) { if (n.p === null) root = n; else m.get(n.p).kids.push(n); }
-    (function walk(n, d) { n.depth = d; n.size = 1; n.leaves = 0; for (const k of n.kids) { walk(k, d + 1); n.size += k.size; n.leaves += k.leaves; } if (!n.kids.length) n.leaves = 1; })(root, 0);
-    return { root, map: m };
-  };
-})();
+  // кто-то кого-то привёл: значит, видео включил и ссылку взял
+  for (const q of people.slice(1)) { const k = people.some(x => x.p === q.id); q.seen = k || q.id % 5 > 0; q.shared = k || q.id % 7 === 0; }
+  return people;
+}

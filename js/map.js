@@ -1,6 +1,6 @@
 // Всё дерево солнцем: в середине человек, каждое кольцо это следующее приглашение.
 // Первые кольца широкие, в них имена. Нажатие в любое место ветки ведёт на один шаг внутрь.
-window.TreeSun = function (canvas, opt) {
+export function TreeSun(canvas, opt) {
   const ctx = canvas.getContext('2d'), TAU = 2 * Math.PI, INK = '#15120a', START = -Math.PI / 2;
   let tree, focus, R = 0, cx = 0, cy = 0, now = new Map(), from = null, mix = 1, picked = null, shown = Infinity, raf = 0, onDone = null;
 
@@ -127,4 +127,4 @@ window.TreeSun = function (canvas, opt) {
     },
     stop
   };
-};
+}

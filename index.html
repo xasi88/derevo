@@ -5,79 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffd02b">
-<title>Дерево: кто за кем пришёл</title>
+<title>Видеообращение</title>
+<meta property="og:title" content="Видеообращение">
+<meta property="og:description" content="Посмотрите и передайте дальше">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=c9ed88af">
+<link rel="stylesheet" href="styles.css?v=32167771">
 </head>
 <body>
 <main>
-  <div id="mode"><p id="modeText"></p><button id="modeBtn"></button></div>
-  <section id="enter" class="screen narrow">
-    <div class="invite sticker">
-      <p>Вас приглашает</p>
-      <strong id="inviter"></strong>
-      <span id="inviterCount"></span>
-    </div>
-    <form id="form">
-      <h1>Впишите имя и займите место в дереве</h1>
-      <label for="name">Ваше имя</label>
-      <input id="name" name="name" maxlength="18" autocomplete="off" placeholder="Например, Аслан" aria-describedby="nameHint">
-      <p id="nameHint" class="hint"></p>
-      <button class="btn red" type="submit">Войти в дерево</button>
-      <button class="btn plain" type="button" id="skip">Сначала посмотреть дерево</button>
+  <div id="mode" hidden><p>Показ: люди выдуманы</p><a href="kabinet.html">Закрыть показ</a></div>
+  <section id="hello" class="screen narrow">
+    <header class="author sticker">
+      <strong>Саид-Ахмед Якубович Хасиев</strong>
+      <p>Автор идеи. Предложение для партии «Справедливая Россия»</p>
+    </header>
+    <h1 id="title" hidden></h1>
+    <form id="try" hidden>
+      <label for="tryLink">Попробуйте: вставьте ссылку на любой ролик</label>
+      <input id="tryLink" inputmode="url" autocomplete="off" placeholder="YouTube, VK Видео или Rutube">
+      <p id="tryBad" class="hint bad" role="alert" hidden>Не вижу ссылку на ролик.</p>
+      <button class="btn white">Показать</button>
     </form>
+    <div id="media" class="media" hidden></div>
+    <p id="text" class="text">Загружаю…</p>
+    <div id="netHello" class="net" hidden><p>Нет связи. Страница не загрузилась.</p><button class="btn plain" id="again">Попробовать ещё раз</button></div>
+    <div id="act" hidden>
+      <button class="btn red" id="want">Хочу распространить</button>
+      <p id="wantError" class="hint bad" role="alert" hidden>Ссылка не готова: нет связи. Нажмите ещё раз.</p>
+      <p class="hint">Страница считает людей без имён и телефонов: по чьей ссылке пришли, включили ли видео, взяли ли свою ссылку.</p>
+    </div>
   </section>
 
   <section id="mine" class="screen narrow" hidden>
-    <div class="me sticker">
-      <p id="meName"></p>
-      <strong id="meCount"></strong>
-      <span id="meWord"></span>
-    </div>
-    <div class="level sticker">
-      <b id="levelName"></b>
-      <div class="bar"><i id="levelBar"></i></div>
-      <p id="levelNext"></p>
-    </div>
+    <div class="me sticker"><p id="meName"></p><strong id="meCount"></strong><span id="meWord"></span></div>
+    <button class="btn red" id="share">Отправить мою ссылку</button>
+    <p id="netMine" class="hint bad" role="alert" hidden>Нет связи. Числа могут быть старыми.</p>
+    <div class="level sticker"><b id="levelName"></b><div class="bar"><i id="levelBar"></i></div><p id="levelNext"></p></div>
     <p id="meFrom" class="from"></p>
     <div id="meKids" class="grid"></div>
-    <button class="btn red" id="share">Отправить мою ссылку</button>
   </section>
 
-  <section id="tree" class="screen wide" hidden>
-    <div class="treeTop">
-      <div><strong id="total"></strong><span id="totalWord"></span></div>
-      <div class="switch" role="group" aria-label="Вид дерева">
-        <button id="vCards" aria-pressed="true">Карточки</button>
-        <button id="vMap" aria-pressed="false">Всё сразу</button>
-      </div>
-    </div>
-    <div id="cards">
-      <nav id="path" aria-label="Путь от корня дерева"></nav>
-      <div id="board"><svg id="cords" aria-hidden="true"></svg><div id="focus"></div><div id="kids" class="grid"></div></div>
-    </div>
-    <div id="map" hidden>
-      <canvas id="canvas" role="img" aria-label="Всё дерево солнцем: в середине начало, каждое кольцо это следующее приглашение"></canvas>
-      <button id="picked" class="sticker"><span><b></b><small></small></span><i>Карточка</i></button>
-      <div id="kin" role="group" aria-label="Люди этой ветки"></div>
-      <button class="btn red" id="grow">Показать рост</button>
-    </div>
-  </section>
+  <section id="tree" class="screen wide" hidden></section>
 </main>
 
 <nav id="tabs" hidden aria-label="Экраны">
-  <button data-go="mine">Моя ветка</button>
-  <button data-go="tree">Всё дерево</button>
+  <button data-go="hello">Видео</button>
+  <button data-go="mine">Мои люди</button>
+  <button data-go="tree">Дерево</button>
 </nav>
 
 <dialog id="sheet">
-  <h2 id="sheetTitle"></h2>
-  <p>У каждого будет своя ссылка. Кто придёт по вашей, встанет в вашу ветку. Кто придёт по ссылкам ваших людей, тоже растит её.</p>
-  <button class="btn red" id="simulate"></button>
-  <button class="btn plain" id="closeSheet">Назад</button>
+  <h2>Здесь откроется WhatsApp или Telegram</h2>
+  <p>У каждого своя ссылка. Кто придёт по вашей, встанет в вашу ветку. Его люди тоже растят её.</p>
+  <button class="btn red" id="simulate">Показать, как придут люди</button>
+  <button class="btn plain" data-close>Назад</button>
 </dialog>
-<script src="data.js?v=c9ed88af"></script>
-<script src="map.js?v=c9ed88af"></script>
-<script src="app.js?v=c9ed88af"></script>
+<dialog id="link">
+  <h2>Ваша ссылка</h2>
+  <textarea id="linkText" readonly rows="6" aria-label="Текст со ссылкой"></textarea>
+  <button class="btn red" id="copy">Скопировать</button>
+  <a class="btn plain" id="wa" target="_blank" rel="noopener">Открыть WhatsApp</a>
+  <button class="btn plain" data-close>Назад</button>
+</dialog>
+<script type="module" src="js/gost.js?v=32167771"></script>
 </body>
 </html>

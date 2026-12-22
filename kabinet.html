@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffd02b">
+<title>Кабинет: Дерево</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=32167771">
+</head>
+<body>
+<main>
+  <section id="door" class="screen narrow">
+    <header class="author sticker">
+      <strong>Саид-Ахмед Якубович Хасиев</strong>
+      <p>Автор идеи. Предложение для партии «Справедливая Россия»</p>
+    </header>
+    <h1>Кабинет</h1>
+    <p id="doorText" class="text">Проверяю вход…</p>
+    <button class="btn red" id="login" hidden>Войти через Google</button>
+    <button class="btn plain" id="leave" hidden>Войти с другой почтой</button>
+    <a class="btn plain" href="./?demo">Посмотреть показ с выдуманными людьми</a>
+  </section>
+
+  <section id="home" class="screen narrow" hidden>
+    <h1>Новая страница</h1>
+    <form id="new">
+      <label for="url">Ссылка на видео</label>
+      <input id="url" inputmode="url" autocomplete="off" placeholder="YouTube, VK Видео или Rutube">
+      <label for="newTitle">Название, если нужно</label>
+      <input id="newTitle" maxlength="120" autocomplete="off" placeholder="Например: обращение к жителям">
+      <label for="newText">Текст, если нужен</label>
+      <textarea id="newText" maxlength="2000" rows="3"></textarea>
+      <p id="newState" class="hint" role="status"></p>
+      <button class="btn red" id="create">Распространить</button>
+    </form>
+    <h2 id="listTitle">Мои страницы</h2>
+    <p id="listState" class="hint" role="status">Загружаю…</p>
+    <ol id="pages" class="rows"></ol>
+    <a class="btn plain" href="./?demo">Показ для руководства</a>
+    <button class="btn plain" id="logout">Выйти</button>
+    <details><summary>Кому открыт кабинет</summary>
+      <label for="emails">Почты Google, каждая с новой строки</label><textarea id="emails" rows="3"></textarea>
+      <button class="btn white" id="saveOwner">Сохранить</button><p id="ownerState" class="hint" role="status"></p>
+    </details>
+  </section>
+
+  <section id="page" class="screen narrow" hidden>
+    <button class="btn plain" id="back">← Все страницы</button>
+    <h1 id="pageTitle"></h1>
+    <div id="media" class="media" hidden></div>
+    <p id="pageText" class="text"></p>
+    <button class="btn red" id="send">Отправить ссылку людям</button>
+    <a id="pageLink" target="_blank" rel="noopener"></a>
+    <p id="pageState" class="hint" role="status"></p>
+    <button class="btn white" id="refresh">Обновить числа</button>
+    <button class="btn plain" id="turn"></button>
+  </section>
+  <section id="tree" class="screen wide" hidden></section>
+</main>
+
+<dialog id="who">
+  <h2 id="whoTitle"></h2>
+  <p>Подпишите, кто это. Подпись видна только на этом устройстве, на всех страницах.</p>
+  <input id="whoName" maxlength="24" autocomplete="off" aria-label="Кто это">
+  <button class="btn red" id="whoSave">Сохранить</button>
+  <button class="btn plain" id="whoClose">Назад</button>
+</dialog>
+<script type="module" src="js/kabinet.js?v=32167771"></script>
+</body>
+</html>

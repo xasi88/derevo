@@ -5,41 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffd02b">
-<title>Видеообращение</title>
-<meta property="og:title" content="Видеообращение">
-<meta property="og:description" content="Посмотрите и передайте дальше">
+<title>Кто распространяет ваши обращения?</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xasi88.github.io/derevo/">
+<meta property="og:title" content="Кто распространяет ваши обращения?">
+<meta property="og:description" content="Ролик на минуту. Посмотрите и попробуйте сами">
+<meta property="og:image" content="https://xasi88.github.io/derevo/video/ssylka.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=32167771">
+<link rel="stylesheet" href="styles.css?v=472472ce">
 </head>
 <body>
 <main>
-  <div id="mode" hidden><p>Показ: люди выдуманы</p><a href="kabinet.html">Закрыть показ</a></div>
+  <div id="mode" hidden><p>Показ: люди выдуманы, имя не сохраняется</p><a href="kabinet.html" id="modeOut" hidden>Закрыть показ</a></div>
   <section id="hello" class="screen narrow">
     <header class="author sticker">
       <strong>Саид-Ахмед Якубович Хасиев</strong>
       <p>Автор идеи. Предложение для партии «Справедливая Россия»</p>
     </header>
     <h1 id="title" hidden></h1>
-    <form id="try" hidden>
-      <label for="tryLink">Попробуйте: вставьте ссылку на любой ролик</label>
-      <input id="tryLink" inputmode="url" autocomplete="off" placeholder="YouTube, VK Видео или Rutube">
-      <p id="tryBad" class="hint bad" role="alert" hidden>Не вижу ссылку на ролик.</p>
-      <button class="btn white">Показать</button>
-    </form>
     <div id="media" class="media" hidden></div>
     <p id="text" class="text">Загружаю…</p>
     <div id="netHello" class="net" hidden><p>Нет связи. Страница не загрузилась.</p><button class="btn plain" id="again">Попробовать ещё раз</button></div>
     <div id="act" hidden>
       <button class="btn red" id="want">Хочу распространить</button>
       <p id="wantError" class="hint bad" role="alert" hidden>Ссылка не готова: нет связи. Нажмите ещё раз.</p>
-      <p class="hint">Страница считает людей без имён и телефонов: по чьей ссылке пришли, включили ли видео, взяли ли свою ссылку.</p>
+      <p id="counts" class="hint">Страница считает людей без имён и телефонов: по чьей ссылке пришли, включили ли видео, взяли ли свою ссылку.</p>
     </div>
+    <details id="own" hidden>
+      <summary>Посмотреть со своим видео</summary>
+      <form id="try">
+        <label for="tryLink">Вставьте ссылку на любой ролик</label>
+        <input id="tryLink" inputmode="url" autocomplete="off" placeholder="YouTube, VK Видео или Rutube">
+        <p id="tryBad" class="hint bad" role="alert" hidden>Не вижу ссылку на ролик.</p>
+        <button class="btn white">Показать</button>
+      </form>
+    </details>
   </section>
 
   <section id="mine" class="screen narrow" hidden>
     <div class="me sticker"><p id="meName"></p><strong id="meCount"></strong><span id="meWord"></span></div>
     <button class="btn red" id="share">Отправить мою ссылку</button>
     <p id="netMine" class="hint bad" role="alert" hidden>Нет связи. Числа могут быть старыми.</p>
+    <button class="btn white" id="lead" hidden>Кто сколько привёл</button>
     <div class="level sticker"><b id="levelName"></b><div class="bar"><i id="levelBar"></i></div><p id="levelNext"></p></div>
     <p id="meFrom" class="from"></p>
     <div id="meKids" class="grid"></div>
@@ -54,10 +63,21 @@
   <button data-go="tree">Дерево</button>
 </nav>
 
+<dialog id="name">
+  <form id="nameForm">
+    <h2>Как вас зовут?</h2>
+    <p>Лидер увидит ваше имя и сколько людей пришло по вашей ссылке.</p>
+    <label for="nameText">Ваше имя</label>
+    <input id="nameText" autocomplete="off" maxlength="30" enterkeyhint="done">
+    <p id="nameBad" class="hint bad" role="alert" hidden>Впишите имя.</p>
+    <button class="btn red">Получить мою ссылку</button>
+    <button class="btn plain" type="button" data-close>Назад</button>
+  </form>
+</dialog>
 <dialog id="sheet">
   <h2>Здесь откроется WhatsApp или Telegram</h2>
-  <p>У каждого своя ссылка. Кто придёт по вашей, встанет в вашу ветку. Его люди тоже растят её.</p>
-  <button class="btn red" id="simulate">Показать, как придут люди</button>
+  <p>Вы отправите свою ссылку друзьям. Они впишут свои имена и позовут своих. Все они встанут в вашу ветку.</p>
+  <button class="btn red" id="simulate">Показать, как придут друзья</button>
   <button class="btn plain" data-close>Назад</button>
 </dialog>
 <dialog id="link">
@@ -67,6 +87,6 @@
   <a class="btn plain" id="wa" target="_blank" rel="noopener">Открыть WhatsApp</a>
   <button class="btn plain" data-close>Назад</button>
 </dialog>
-<script type="module" src="js/gost.js?v=32167771"></script>
+<script type="module" src="js/gost.js?v=472472ce"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // База: Firestore. У каждого ролика своя страница pages/<код> и свои люди pages/<код>/people/<uid>.
 // Гость входит без имени (анонимно), кабинет через Google. Два отдельных входа не мешают друг другу в одном браузере.
-import { FB } from './config.js?v=32167771';
+import { FB } from './config.js?v=472472ce';
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-';
 const open = {};
 

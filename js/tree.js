@@ -1,5 +1,5 @@
 // Экран дерева: карточки, «Всё сразу» (солнце) и список. Один на страницу гостя, демо и кабинет.
-import { TreeSun } from './map.js?v=32167771';
+import { TreeSun } from './map.js?v=472472ce';
 export const ROOT = 'Саид-Ахмед Якубович';
 export const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const word = n => { const a = n % 10, b = n % 100; return a > 1 && a < 5 && (b < 12 || b > 14) ? 'человека' : 'человек'; };
@@ -71,6 +71,7 @@ export function TreeView(box, opt = {}) {
     if (view === 'map') drawSun(get(sunId) ? sunId : tree.root.id); else if (view === 'cards') drawCards(); else drawList();
   }
   function openCard(id) { focusId = id; view = 'cards'; draw(); }
+  function openList() { view = 'list'; draw(); }
   function drawList() {
     const all = bySize([...tree.map.values()].filter(n => n.depth && n.kids.length)), top = all.slice(0, TOP);
     $('listHint').textContent = !all.length ? 'Пока никто никого не привёл.' : (opt.hint || '') + (all.length > TOP ? ` Показаны первые ${TOP} из ${all.length}.` : '');
@@ -147,7 +148,7 @@ export function TreeView(box, opt = {}) {
   addEventListener('resize', () => { if (innerWidth === w || box.hidden) return; w = innerWidth; if (view === 'map') drawSun(sunId); else if (view === 'cards') cords(); });
   document.fonts.ready.then(() => { if (!box.hidden) { if (view === 'map') sun.redraw(); else if (view === 'cards') cords(); } });
   return {
-    get tree() { return tree; }, get view() { return view; }, card, openCard, draw,
+    get tree() { return tree; }, get view() { return view; }, card, openCard, openList, draw,
     stop() { sun.stop(); },
     set(list, who = null) { tree = buildTree(list); me = who; if (!get(focusId)) focusId = tree.root.id; if (!get(sunId)) sunId = tree.root.id; }
   };

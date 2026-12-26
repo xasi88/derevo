@@ -1,8 +1,8 @@
 // Кабинет: страницы роликов и дерево каждой. Пускает правило базы, а не эта страница.
-import { TreeView, fromBase, nomer, word, ROOT } from './tree.js?v=32167771';
-import { showVideo } from './obrashenie.js?v=32167771';
-import { parse, NAMES } from './ssylka.js?v=32167771';
-import * as db from './db.js?v=32167771';
+import { TreeView, fromBase, nomer, word, ROOT } from './tree.js?v=472472ce';
+import { showVideo } from './obrashenie.js?v=472472ce';
+import { parse, NAMES } from './ssylka.js?v=472472ce';
+import * as db from './db.js?v=472472ce';
 const $ = id => document.getElementById(id);
 const NOTES = 'derevo-kto', PEOPLE = 'derevo-lyudi-';
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
